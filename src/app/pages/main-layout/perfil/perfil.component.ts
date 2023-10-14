@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { FileUpload, FileUploadEvent } from 'primeng/fileupload';
 
+import { FormControl } from '@angular/forms';
+
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 interface UploadEvent {
@@ -25,11 +27,15 @@ export class PerfilComponent {
 
   constructor(private messageService: MessageService, private fb: FormBuilder) {
     this.perfilForm = this.fb.group({
+      nome: ['Usuario', Validators.required],
       username: ['', Validators.required], // Exemplo de campo obrigatório
-      // email: ['usuario@example.com', Validators.email],
+      email: ['usuario@example.com', Validators.email],
       sexo: ['', Validators.required], // Exemplo de campo obrigatório
-      dataNascimento: ['', Validators.required], // Exemplo de campo obrigatório
+      dataNascimento: ['01/01/2000'], // Exemplo de campo obrigatório
+      // dataNascimentoExibir: new FormControl(new Date('2000-01-01')),
     });
+    this.perfilForm.controls['username'].disable();
+    this.perfilForm.controls['email'].disable();
   }
   sexos: Sexo[] | undefined;
   selectedSexo: Sexo | undefined;
@@ -50,13 +56,10 @@ export class PerfilComponent {
       { name: 'Masculino', code: 'M' },
     ];
   }
-  user = {
-    name: 'Usuario Exemplo',
-    email: 'usuario@example.com',
-    sexValue: {
-      name: 'Masculino',
-      code: 'M',
-    },
-    birthDate: '01/06/23',
-  };
+
+  salvar() {
+    this.perfilForm.enabled
+      ? this.perfilForm.disable()
+      : this.perfilForm.enable();
+  }
 }
